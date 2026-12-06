@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>TapeOut Ecosystem Directory — 107 Sites, 9 Categories</title>
+<style>
+:root{
+  --bg:#f4f6f3; --bg2:#e9eee7; --surface:#ffffff; --surface2:#eef2ec;
+  --ink:#101613; --ink2:#3d4a42; --muted:#67766c;
+  --line:#d3dcd2; --line2:#bcc9bc;
+  --accent:#c2410c; --accent-ink:#9a3412; --accent-soft:#fdeadd;
+  --teal:#0f766e; --teal-soft:#d9f0ec;
+  --gold:#b45309; --gold-soft:#fbeecd;
+  --chip:#111a15;
+  --radius:14px;
+  --font-body:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-display:"Chakra Petch","Avenir Next",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a0e0b; --bg2:#0e130f; --surface:#121814; --surface2:#171f19;
+    --ink:#eef4ee; --ink2:#c3d2c6; --muted:#8fa295;
+    --line:#263128; --line2:#35443a;
+    --accent:#fb923c; --accent-ink:#fdba74; --accent-soft:#2b1a0d;
+    --teal:#2dd4bf; --teal-soft:#0c2422;
+    --gold:#fbbf24; --gold-soft:#2a2008;
+    --chip:#e8f5e9;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+img{max-width:100%;display:block}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:12px;padding:10px 0}
+.brand{font-family:var(--font-display);font-weight:700;letter-spacing:.04em;font-size:15px;white-space:nowrap}
+.brand b{color:var(--accent)}
+.topnav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{color:var(--ink2);text-decoration:none;font-size:13.5px;font-weight:600;padding:9px 10px;border-radius:8px;white-space:nowrap}
+.topnav a:hover{background:var(--surface2);color:var(--ink)}
+.langs{display:flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden;flex:none}
+.langs button{border:0;background:transparent;color:var(--muted);font:600 12.5px var(--font-body);padding:8px 11px;cursor:pointer;min-height:2.25rem}
+.langs button.on{background:var(--chip);color:var(--bg)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:
+  radial-gradient(700px 300px at 85% -60px,color-mix(in srgb,var(--teal) 16%,transparent),transparent 70%),
+  radial-gradient(600px 260px at 5% -40px,color-mix(in srgb,var(--accent) 13%,transparent),transparent 70%),var(--bg2)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(64px);pointer-events:none}
+.hero::before{width:430px;height:430px;right:-90px;top:-170px;background:color-mix(in srgb,var(--teal) 26%,transparent);animation:drift1 13s ease-in-out infinite alternate}
+.hero::after{width:390px;height:390px;left:-110px;bottom:-210px;background:color-mix(in srgb,var(--accent) 22%,transparent);animation:drift2 16s ease-in-out infinite alternate}
+.hero .wrap{position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;padding:44px 0 38px;align-items:center}
+.kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:700}
+.kicker::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:9px;vertical-align:1px;animation:blink 1.8s ease-in-out infinite}
+.hero-grid>div:first-of-type>*{animation:riseIn .8s ease both}
+.hero-grid>div:first-of-type>*:nth-child(2){animation-delay:.08s}
+.hero-grid>div:first-of-type>*:nth-child(3){animation-delay:.16s}
+.hero-grid>div:first-of-type>*:nth-child(4){animation-delay:.24s}
+.hero-grid>div:first-of-type>*:nth-child(5){animation-delay:.32s}
+.hero h1{font-family:var(--font-display);font-size:clamp(30px,4.6vw,50px);line-height:1.08;margin:12px 0 14px;font-weight:700}
+.hero h1 .hl{color:var(--accent)}
+.hero p.lede{font-size:17px;color:var(--ink2);margin:0 0 20px;max-width:56ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-size:13px;color:var(--ink2)}
+.stat b{display:block;font-family:var(--font-display);font-size:19px;color:var(--ink);line-height:1.15}
+.hero-logo{position:relative;border-radius:18px;border:1px solid #3d3a24;overflow:hidden;background:#000;box-shadow:0 18px 44px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:40px 20px 36px;aspect-ratio:3/2;animation:riseIn .8s ease .15s both,panelGlow 4.5s ease-in-out 1.2s infinite}
+.hero-logo-halo{position:absolute;inset:0;background:radial-gradient(320px 320px at 50% 40%,rgba(247,201,72,.30),transparent 70%);animation:halo 3.6s ease-in-out infinite;pointer-events:none}
+.hero-logo-sweep{position:absolute;top:-20%;bottom:-20%;width:90px;left:-150px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.13),transparent);transform:skewX(-18deg);animation:sweep 5.5s ease-in-out infinite;pointer-events:none}
+.hero-logo img{width:min(44%,200px);position:relative;z-index:2;animation:floaty 5.5s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(247,201,72,.38))}
+.hero-logo-word{font-family:var(--font-display);font-weight:700;font-size:clamp(30px,3.6vw,44px);letter-spacing:.05em;color:#fff;position:relative;z-index:2;text-shadow:0 0 26px rgba(247,201,72,.45);line-height:1.15}
+.hero-logo-word .w2{color:#f7c948}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14.5px;padding:11px 18px;border-radius:10px;min-height:2.75rem}
+.btn-primary{background:var(--accent);color:#fff;position:relative;overflow:hidden;box-shadow:0 6px 22px color-mix(in srgb,var(--accent) 38%,transparent)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-primary::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s ease}
+.btn-primary:hover::after{left:calc(100% + 30px)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line2)}
+.btn-ghost:hover{border-color:var(--ink2)}
+
+/* ---------- sections ---------- */
+section{padding:44px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{font-family:var(--font-display);font-size:clamp(22px,3vw,30px);margin:0}
+.sec-head .count{font-family:var(--font-mono);font-size:12.5px;color:var(--muted)}
+.sec-sub{color:var(--ink2);max-width:72ch;margin:0 0 22px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.step:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 24px rgba(0,0,0,.10)}
+.step .n{font-family:var(--font-mono);font-size:12px;color:var(--accent-ink);font-weight:700;letter-spacing:.1em}
+.step h3{margin:8px 0 6px;font-size:16.5px;font-family:var(--font-display)}
+.step p{margin:0;font-size:14px;color:var(--ink2)}
+
+/* latest + news */
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-decoration:none;color:var(--ink);display:block;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.mini:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.10)}
+.mini .tagrow{display:flex;gap:6px;margin-bottom:8px}
+.mini h3{margin:0 0 5px;font-size:16px}
+.mini p{margin:0;font-size:13.5px;color:var(--ink2)}
+.news{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.news li{border-bottom:1px solid var(--line)}
+.news li:last-child{border-bottom:0}
+.news a{display:flex;gap:12px;align-items:center;padding:13px 16px;text-decoration:none;color:var(--ink)}
+.news a:hover{background:var(--surface2)}
+.news .rk{font-family:var(--font-display);font-weight:700;color:var(--muted);width:20px;flex:none;text-align:center}
+.news .t{flex:1;font-size:14.5px;font-weight:600;transition:transform .25s ease}
+.news a:hover .t{transform:translateX(4px)}
+.news .pts{font-family:var(--font-mono);font-size:12px;background:var(--gold-soft);color:var(--gold);border-radius:20px;padding:3px 9px;font-weight:700;flex:none}
+
+/* tags */
+.tag{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:20px;text-transform:uppercase}
+.tag-new{background:var(--accent-soft);color:var(--accent-ink)}
+.tag-hot{background:#7f1d1d;color:#fecaca}
+@media (prefers-color-scheme: light){.tag-hot{background:#fee2e2;color:#991b1b}}
+.tag-off{background:var(--chip);color:var(--bg)}
+.tag-deweb{background:var(--teal-soft);color:var(--teal)}
+
+/* facts */
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.fact-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.fact-card h3{margin:0 0 12px;font-family:var(--font-display);font-size:18px}
+.fact-table{width:100%;border-collapse:collapse;font-size:14px}
+.fact-table td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.fact-table tr:last-child td{border-bottom:0}
+.fact-table td:first-child{color:var(--muted);width:42%;font-weight:600}
+.mono{font-family:var(--font-mono);font-size:12.5px;word-break:break-all}
+.copyrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.copybtn{border:1px solid var(--line2);background:var(--surface2);color:var(--ink);border-radius:8px;padding:6px 12px;font:600 12.5px var(--font-body);cursor:pointer}
+.copybtn:hover{border-color:var(--accent)}
+.flow{display:flex;flex-direction:column;gap:0}
+.flow .fstep{display:flex;gap:14px}
+.flow .dot{flex:none;width:34px;display:flex;flex-direction:column;align-items:center}
+.flow .dot i{width:30px;height:30px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font:700 13px var(--font-mono);display:flex;align-items:center;justify-content:center;font-style:normal;animation:dotpulse 2.8s ease-out infinite}
+.flow .fstep:nth-child(2) .dot i{animation-delay:.7s}
+.flow .fstep:nth-child(3) .dot i{animation-delay:1.4s}
+.flow .fstep:nth-child(4) .dot i{animation-delay:2.1s}
+.flow .dot::after{content:"";width:2px;flex:1;background:var(--line2);margin:4px 0}
+.flow .fstep:last-child .dot::after{display:none}
+.flow .fbody{padding-bottom:16px}
+.flow .fbody h4{margin:4px 0 3px;font-size:15.5px}
+.flow .fbody p{margin:0;font-size:14px;color:var(--ink2)}
+
+/* ---------- directory ---------- */
+.dir-tools{position:sticky;top:57px;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap}
+.searchbox{flex:1;min-width:220px;position:relative}
+.searchbox input{width:100%;padding:11px 14px 11px 40px;border:1px solid var(--line2);border-radius:11px;background:var(--surface);color:var(--ink);font:400 15px var(--font-body);min-height:2.9rem}
+.searchbox svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.result-count{font-family:var(--font-mono);font-size:12.5px;color:var(--muted);align-self:center}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.chipbtn{border:1px solid var(--line2);background:var(--surface);color:var(--ink2);border-radius:20px;padding:8px 14px;font:600 13px var(--font-body);cursor:pointer;min-height:2.4rem}
+.chipbtn:hover{border-color:var(--accent);color:var(--ink)}
+.chipbtn.on{background:var(--chip);color:var(--bg);border-color:var(--chip)}
+.chipbtn .c{font-family:var(--font-mono);font-size:11px;opacity:.65;margin-left:4px}
+.cat-block{padding-top:30px}
+.cat-block h3{font-family:var(--font-display);font-size:20px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+.cat-block h3 .cn{font-family:var(--font-mono);font-size:12px;color:var(--muted);font-weight:400}
+.cat-block .cat-sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:7px;text-decoration:none;color:var(--ink);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;animation:cardIn .4s ease backwards}
+.card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.13),0 0 18px color-mix(in srgb,var(--accent) 16%,transparent)}
+.card .top{display:flex;align-items:flex-start;gap:8px}
+.card h4{margin:0;font-size:15.5px;line-height:1.3;flex:1}
+.card .arr{color:var(--muted);flex:none;font-size:15px}
+.card p{margin:0;font-size:13.5px;color:var(--ink2);flex:1}
+.card .dom{font-family:var(--font-mono);font-size:11.5px;color:var(--teal);word-break:break-all}
+.card .tagrow{display:flex;gap:5px;flex-wrap:wrap}
+.empty{display:none;text-align:center;padding:44px 16px;color:var(--muted);border:1px dashed var(--line2);border-radius:var(--radius);margin-top:20px}
+
+/* ---------- motion ---------- */
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes halo{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.14)}}
+@keyframes sweep{0%,55%{left:-150px}88%,100%{left:112%}}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(-72px,52px) scale(1.16)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(64px,-42px) scale(.94)}}
+@keyframes blink{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes dotpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--teal) 40%,transparent)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.reveal{transform:translateY(18px);transition:transform .7s ease}
+.reveal.in{transform:none}
+
+/* ---------- living light: electric currents ---------- */
+#fx-canvas{position:fixed;inset:0;z-index:30;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes panelGlow{0%,100%{box-shadow:0 18px 44px rgba(0,0,0,.3),0 0 24px rgba(247,201,72,.14)}50%{box-shadow:0 18px 44px rgba(0,0,0,.3),0 0 54px rgba(247,201,72,.36)}}
+@keyframes dashflow{to{stroke-dashoffset:-140}}
+@keyframes padPulse{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes wordGlow{0%,100%{text-shadow:0 0 18px rgba(247,201,72,.35)}50%{text-shadow:0 0 34px rgba(247,201,72,.68)}}
+@keyframes hlGlow{0%,100%{text-shadow:0 0 0 transparent}50%{text-shadow:0 0 16px color-mix(in srgb,var(--accent) 55%,transparent)}}
+.hero h1 .hl{animation:hlGlow 3.2s ease-in-out infinite}
+.hero-logo::before{content:"";position:absolute;inset:-45%;background:conic-gradient(from 0deg at 50% 50%,transparent 0deg 282deg,rgba(247,201,72,.10) 320deg,transparent 355deg);animation:spin 9s linear infinite;pointer-events:none}
+.hero-traces{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero-traces path{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:5 9;animation:dashflow 1.4s linear infinite}
+.hero-traces .tg{stroke:rgba(247,201,72,.55)}
+.hero-traces .tt{stroke:rgba(45,212,191,.5);animation-duration:1.9s}
+.hero-traces .to{stroke:rgba(251,146,60,.5);animation-duration:1.1s}
+.hero-traces circle.pad{animation:padPulse 2.6s ease-in-out infinite}
+.logo-core{position:relative;z-index:2;width:min(44%,200px);animation:floaty 5.5s ease-in-out infinite}
+.logo-core::before{content:"";position:absolute;inset:-14px;border-radius:16px;padding:2px;background:conic-gradient(from 0deg,transparent 0deg 40deg,rgba(247,201,72,.95) 80deg,transparent 130deg,transparent 210deg,rgba(45,212,191,.85) 255deg,transparent 305deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none}
+.logo-core img{width:100%;animation:none}
+.hero-logo-word{animation:wordGlow 3.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){#fx-canvas{display:none}}
+
+/* footer */
+footer{margin-top:56px;border-top:1px solid var(--line);background:var(--bg2);padding:30px 0 44px}
+footer p{font-size:13.5px;color:var(--ink2);max-width:78ch}
+footer .src{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;padding:30px 0}
+  .steps{grid-template-columns:1fr 1fr}
+  .two-col,.facts{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr}
+  .dir-tools{top:53px}
+}
+@media (max-width:560px){
+  .steps,.grid,.mini-grid{grid-template-columns:1fr}
+  .topnav{display:none}
+  .hero h1{font-size:29px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .card:hover,.step:hover,.mini:hover{transform:none}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">TAPE<b>OUT</b> · DIRECTORY</div>
+    <nav class="topnav">
+      <a href="#mulai" data-i18n="nav_start">Start</a>
+      <a href="#terbaru" data-i18n="nav_latest">Latest</a>
+      <a href="#bem" data-i18n="nav_bem">About $BEM</a>
+      <a href="#direktori" data-i18n="nav_dir">Directory</a>
+      <a href="#deweb">DeWEB</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="on">EN</button>
+      <button type="button" data-lang="zh">中文</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker" data-i18n="kicker">Ecosystem Directory · Snapshot 7 Dec 2026</div>
+      <h1 data-i18n-html="h1">Everything <span class="hl">TapeOut</span>, in one place.</h1>
+      <p class="lede" data-i18n="lede">TapeOut is an on-chain tape-out protocol: you design circuits from NAND &amp; LATCH gates, tape them out as NFTs, and those circuits mine $BEM through Proof of Design. This directory rounds up its whole ecosystem — 107 sites in 9 categories, from the official site to games that live entirely inside the blockchain.</p>
+      <div class="stats">
+        <div class="stat"><b data-count="107">107</b><span data-i18n="st_sites">listed sites</span></div>
+        <div class="stat"><b data-count="9">9</b><span data-i18n="st_cats">categories</span></div>
+        <div class="stat"><b data-count="3">3</b><span data-i18n="st_chains">chains: BSC · X Layer · Base</span></div>
+        <div class="stat"><b data-count="21" data-suffix="M">21M</b><span data-i18n="st_cap">max $BEM supply</span></div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#direktori" data-i18n="cta_dir">Browse the Directory ↓</a>
+        <a class="btn btn-ghost" href="https://tapeout.net/" target="_blank" rel="noopener" data-i18n="cta_official">Official TapeOut Site ↗</a>
+      </div>
+    </div>
+    <div class="hero-logo">
+      <div class="hero-logo-halo" aria-hidden="true"></div>
+      <svg class="hero-traces" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path class="tg" d="M300 172 L300 96 L214 96"/>
+        <path class="tt" d="M300 172 L388 172 L388 100"/>
+        <path class="to" d="M300 172 L214 172 L214 258"/>
+        <path class="tg" d="M300 172 L300 258 L392 258"/>
+        <path class="tt" d="M300 172 L472 172"/>
+        <path class="to" d="M300 172 L128 172"/>
+        <path class="tg" d="M300 172 L300 50"/>
+        <path class="tt" d="M300 172 L300 318"/>
+        <circle class="pad" cx="214" cy="96" r="4" fill="#f7c948"/>
+        <circle class="pad" cx="388" cy="100" r="4" fill="#2dd4bf" style="animation-delay:.5s"/>
+        <circle class="pad" cx="214" cy="258" r="4" fill="#fb923c" style="animation-delay:1s"/>
+        <circle class="pad" cx="392" cy="258" r="4" fill="#f7c948" style="animation-delay:1.5s"/>
+        <circle class="pad" cx="472" cy="172" r="4" fill="#2dd4bf" style="animation-delay:.8s"/>
+        <circle class="pad" cx="128" cy="172" r="4" fill="#fb923c" style="animation-delay:1.9s"/>
+        <circle class="pad" cx="300" cy="50" r="4" fill="#f7c948" style="animation-delay:1.2s"/>
+        <circle class="pad" cx="300" cy="318" r="4" fill="#2dd4bf" style="animation-delay:2.2s"/>
+        <circle r="3.4" fill="#ffe9a8" style="filter:drop-shadow(0 0 6px #f7c948)"><animateMotion dur="3.1s" repeatCount="indefinite" path="M300 172 L300 96 L214 96"/></circle>
+        <circle r="3.4" fill="#a7f3ea" style="filter:drop-shadow(0 0 6px #2dd4bf)"><animateMotion dur="3.8s" begin="0.7s" repeatCount="indefinite" path="M300 172 L388 172 L388 100"/></circle>
+        <circle r="3.4" fill="#ffd9a8" style="filter:drop-shadow(0 0 6px #fb923c)"><animateMotion dur="2.7s" begin="1.3s" repeatCount="indefinite" path="M300 172 L214 172 L214 258"/></circle>
+        <circle r="3.4" fill="#ffe9a8" style="filter:drop-shadow(0 0 6px #f7c948)"><animateMotion dur="4.4s" begin="0.4s" repeatCount="indefinite" path="M300 172 L300 258 L392 258"/></circle>
+        <circle r="3" fill="#a7f3ea" style="filter:drop-shadow(0 0 6px #2dd4bf)"><animateMotion dur="3.4s" begin="1.9s" repeatCount="indefinite" path="M300 172 L472 172"/></circle>
+        <circle r="3" fill="#ffd9a8" style="filter:drop-shadow(0 0 6px #fb923c)"><animateMotion dur="3.6s" begin="2.4s" repeatCount="indefinite" path="M300 172 L128 172"/></circle>
+      </svg>
+      <div class="hero-logo-sweep" aria-hidden="true"></div>
+      <div class="logo-core"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAB9AAAAfQCAIAAAAVWlMuAAA/70lEQVR42uzcz4vndR3A8c9n5ruzszuKshiCZkuWdRAvIhKIFHYJhOxQUdGPQ4e6CJ47SP/B4l9Qlw5Rl7oUgZc2ijBDMqSSBDtoZKmz47o7O7PfT4ekk6u763N2vt/vPB4wx+93Pu/Xi/nOfJ/z5TMMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwrUYjYKFsnVhfW1u4qzo2GzaPr1/HAy/uzvcv2yoAAACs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3AEAAAAAICC4AwAAAABAQHAHAAAAAICA4A4AAAAAAAHBHQAAAAAAAoI7AAAAAAAEBHcAAAAAAAgI7gAAAAAAEBDcAQAAAAAgILgDAAAAAEBAcAcAAAAAgIDgDgAAAAAAAcEdAAAAAAACgjsAAAAAAAQEdwAAAAAACAjuAAAAAAAQENwBAAAAACAguAMAAAAAQEBwBwAAAACAgOAOAAAAAAABwR0AAAAAAAKCOwAAAAAABAR3AAAAAAAICO4AAAAAABAQ3AEAAAAAICC4AwAAAABAQHAHAAAAAICA4A4AAAAAAAHBHQAAAAAAAoI7AAAAAAAEBHcAAAAAAAgI7gAAAAAAEBDcAQAAAAAgILgDAAAAAEBAcAcAAAAAgIDgDgAAAAAAAcEdAAAAAAACgjsAAAAAAAQEdwAAAAAACAjuAAAAAAAQENwBAAAAACAguAMAAAAAQEBwBwAAAACAgOAOAAAAAAABwR0AAAAAAAKCOwAAAAAABAR3AAAAAAAICO4AAAAAABAQ3AEAAAAAICC4AwAAAABAQHAHAAAAAICA4A4AAAAAAAHBHQAAAAAAAoI7AAAAAAAEBHcAAAAAAAgI7gAAAAAAEBDcAQAAAAAgILgDAAAAAEBAcAcAAAAAgIDgDgAAAAAAAcEdAAAAAAACgjsAAAAAAAQEdwAAAAAACAjuAAAAAAAQENwBAAAAACAguAMAAAAAQEBwBwAAAACAgOAOAAAAAAABwR0AAAAAAAKCOwAAAAAABAR3AAAAAAAICO4AAAAAABAQ3AEAAAAAICC4AwAAAABAQHAHAAAAAICA4A4AAAAAAAHBHQAAAAAAAoI7AAAAAAAEBHcAAAAAAAgI7gAAAAAAEBDcAQAAAAAgILgDAAAAAEBAcAcAAAAAgIDgDgAAAAAAAcEdAAAAAAACgjsAAAAAAAQEdwAAAAAACAjuAAAAAAAQENwBAAAAACAguAMAAAAAQEBwBwAAAACAgOAOAAAAAAABwR0AAAAAAAKCOwAAAAAABAR3AAAAAAAICO4AAAAAABAQ3AEAAAAAICC4AwAAAABAQHAHAAAAAICA4A4AAAAAAAHBHQAAAAAAAoI7AAAAAAAEBHcAAAAAAAgI7gAAAAAAEBDcAQAAAAAgILgDAAAAAEBAcAcAAAAAgIDgDgAAAAAAAcEdAAAAAAACgjsAAAAAAAQEdwAAAAAACAjuAAAAAAAQENwBAAAAACAguAMAAAAAQEBwBwAAAACAgOAOAAAAAAABwR0AAAAAAAKCOwAAAAAABAR3AAAAAAAICO4AAAAAABAQ3AEAAAAAICC4AwAAAABAQHAHAAAAAICA4A4AAAAAAAHBHQAAAAAAAoI7AAAAAAAEBHcAAAAAAAgI7gAAAAAAEBDcAQAAAAAgILgDAAAAAEBAcAcAAAAAgIDgDgAAAAAAAcEdAAAAAAACgjsAAAAAAAQEdwAAAAAACAjuAAAAAAAQENwBAAAAACAguAMAAAAAQEBwBwAAAACAgOAOAAAAAAABwR0AAAAAAAKCOwAAAAAABAR3AAAAAAAICO4AAAAAABAQ3AEAAAAAICC4AwAAAABAQHAHAAAAAICA4A4AAAAAAAHBHQAAAAAAAoI7AAAAAAAEBHcAAAAAAAgI7gAAAAAAEBDcAQAAAAAgILgDAAAAAEBAcAcAAAAAgIDgDgAAAAAAAcEdAAAAAAACgjsAAAAAAAQEdwAAAAAACAjuAAAAAAAQENwBAAAAACAguAMAAAAAQEBwBwAAAACAgOAOAAAAAAABwR0AAAAAAAKCOwAAAAAABAR3AAAAAAAICO4AAAAAABAQ3AEAAAAAICC4AwAAAABAQHAHAAAAAICA4A4AAAAAAAHBHQAAAAAAAoI7AAAAAAAEBHcAAAAAAAgI7gAAAAAAEBDcAQAAAAAgILgDAAAAAEBAcAcAAAAAgIDgDgAAAAAAAcEdAAAAAAACgjsAAAAAAAQEdwAAAAAACAjuAAAAAAAQENwBAAAAACAguAMAAAAAQEBwBwAAAACAgOAOAAAAAAABwR0AAAAAAAKCOwAAAAAABAR3AAAAAAAICO4AAAAAABAQ3AEAAAAAICC4AwAAAABAQHAHAAAAAICA4A4AAAAAAAHBHQAAAAAAAoI7AAAAAAAEBHcAAAAAAAgI7gAAAAAAEBDcAQAAAAAgILgDAAAAAEBAcAcAAAAAgIDgDgAAAAAAAcEdAAAAAAACgjsAAAAAAAQEdwAAAAAACAjuAAAAAAAQENwBAAAAACAguAMAAAAAQEBwBwAAAACAgOAOAAAAAAABwR0AAAAAAAKCOwAAAAAABAR3AAAAAAAICO4AAAAAABAQ3AEAAAAAICC4AwAAAABAQHAHAAAAAICA4A4AAAAAAAHBHQAAAAAAAoI7AAAAAAAEBHcAAAAAAAgI7gAAAAAAEBDcAQAAAAAgILgDAAAAAEBAcAcAAAAAgIDgDgAAAAAAAcEdAAAAAAACgjsAAAAAAAQEdwAAAAAACAjuAAAAAAAQENwBAAAAACAguAMAAAAAQEBwBwAAAACAgOAOAAAAAAABwR0AAAAAAAKCOwAAAAAABAR3AAAAAAAICO4AAAAAABAQ3AEAAAAAICC4AwAAAABAQHAHAAAAAICA4A4AAAAAAAHBHQAAAAAAAoI7AAAAAAAEBHcAAAAAAAgI7gAAAAAAEBDcAQAAAAAgILgDAAAAAEBAcAcAAAAAgIDgDgAAAAAAAcEdAAAAAAACgjsAAAAAAAQEdwAAAAAACAjuAAAAAAAQENwBAAAAACAguAMAAAAAQEBwBwAAAACAgOAOAAAAAAABwR0AAAAAAAKCOwAAAAAABAR3AAAAAAAICO4AAAAAABAQ3AEAAAAAICC4AwAAAABAQHAHAAAAAICA4A4AAAAAAAHBHQAAAAAAAoI7AAAAAAAEBHcAAAAAAAgI7gAAAAAAEBDcAQAAAAAgILgDAAAAAEBAcAcAAAAAgIDgDgAAAAAAAcEdAAAAAAACgjsAAAAAAAQEdwAAAAAACAjuAAAAAAAQENwBAAAAACAguAMAAAAAQEBwBwAAAACAgOAOAAAAAAABwR0AAAAAAAKCOwAAAAAABAR3AAAAAAAICO4AAAAAABAQ3AEAAAAAICC4AwAAAABAQHAHAAAAAICA4A4AAAAAAAHBHQAAAAAAAoI7AAAAAAAEBHcAAAAAAAgI7gAAAAAAEBDcAQAAAAAgILgDAAAAAEBAcAcAAAAAgIDgDgAAAAAAAcEdAAAAAAACgjsAAAAAAAQEdwAAAAAACAjuAAAAAAAQENwBAAAAACAguAMAAAAAQEBwBwAAAACAgOAOAAAAAAABwR0AAAAAAAKCOwAAAAAABAR3AAAAAAAICO4AAAAAABAQ3AEAAAAAICC4AwAAAABAQHAHAAAAAICA4A4AAAAAAAHBHQAAAAAAAoI7AAAAAAAEBHcAAAAAAAgI7gAAAAAAEBDcAQAAAAAgILgDAAAAAEBAcAcAAAAAgIDgDgAAAAAAAcEdAAAAAAACgjsAAAAAAAQEdwAAAAAACAjuAAAAAAAQENwBAAAAACAguAMAAAAAQEBwBwAAAACAgOAOAAAAAAABwR0AAAAAAAKCOwAAAAAABAR3AAAAAAAICO4AAAAAABAQ3AEAAAAAICC4AwAAAABAQHAHAAAAAICA4A4AAAAAAAHBHQAAAAAAAoI7AAAAAAAEBHcAAAAAAAgI7gAAAAAAEBDcAQAAAAAgILgDAAAAAEBAcAcAAAAAgIDgDgAAAAAAAcEdAAAAAAACgjsAAAAAAAQEdwAAAAAACAjuAAAAAAAQENwBAAAAACAguAMAAAAAQEBwBwAAAACAgOAOAAAAAAABwR0AAAAAAAKCOwAAAAAABAR3AAAAAAAICO4AAAAAABAQ3AEAAAAAICC4AwAAAABAQHAHAAAAAICA4A4AAAAAAAHBHQAAAAAAAoI7AAAAAAAEBHcAAAAAAAgI7gAAAAAAEBDcAQAAAAAgILgDAAAAAEBAcAcAAAAAgIDgDgAAAAAAAcEdAAAAAAACgjsAAAAAAAQEdwAAAAAACAjuAAAAAAAQENwBAAAAACAguAMAAAAAQEBwBwAAAACAgOAOAAAAAAABwR0AAAAAAAKCOwAAAAAABAR3AAAAAAAICO4AAAAAABAQ3AEAAAAAICC4AwAAAABAQHAHAAAAAICA4A4AAAAAAAHBHQAAAAAAAoI7AAAAAAAEBHcAAAAAAAgI7gAAAAAAEBDcAQAAAAAgILgDAAAAAEBAcAcAAAAAgIDgDgAAAAAAAcEdAAAAAAACgjsAAAAAAAQEdwAAAAAACAjuAAAAAAAQENwBAAAAACAguAMAAAAAQEBwBwAAAACAgOAOAAAAAAABwR0AAAAAAAKCOwAAAAAABAR3AAAAAAAICO4AAAAAABAQ3AEAAAAAICC4AwAAAABAQHAHAAAAAICA4A4AAAAAAAHBHQAAAAAAAoI7AAAAAAAEBHcAAAAAAAgI7gAAAAAAEBDcAQAAAAAgILgDAAAAAEBAcAcAAAAAgIDgDgAAAAAAAcEdAAAAAAACgjsAAAAAAAQEdwAAAAAACAjuAAAAAAAQENwBAAAAACAguAMAAAAAQEBwBwAAAACAgOAOAAAAAAABwR0AAAAAAAKCOwAAAAAABAR3AAAAAAAICO4AAAAAABAQ3AEAAAAAICC4AwAAAABAQHAHAAAAAICA4A4AAAAAAAHBHQAAAAAAAoI7AAAAAAAEBHcAAAAAAAgI7gAAAAAAEBDcAQAAAAAgILgDAAAAAEBAcAcAAAAAgIDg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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgNf4E6ig9qGEXIG4AAAAASUVORK5CYII=" alt="TapeOut logo — a gold circuit-trace letter T on black" /></div>
+      <div class="hero-logo-word">Tape<span class="w2">Out</span></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- START -->
+  <section id="mulai">
+    <div class="sec-head"><h2 data-i18n="start_h">New to TapeOut? Start here</h2></div>
+    <p class="sec-sub" data-i18n="start_sub">Four steps from zero to your first mining circuit.</p>
+    <div class="steps">
+      <div class="step"><div class="n">STEP 01</div><h3 data-i18n="s1t">Learn the basics</h3><p data-i18n="s1p">Read the interactive Silicon Bất Tử explainer or browse live protocol data on TapeOut Protocol Data — processor counts, circuits and mint progress, all read straight from the chain.</p></div>
+      <div class="step"><div class="n">STEP 02</div><h3 data-i18n="s2t">Design a circuit</h3><p data-i18n="s2p">On tapeout.net, mint NAND / LATCH parts and wire them on the canvas. Playing it safe? Simulate first in TapeOut Build and check with Circuit Verifier before paying the tape-out fee.</p></div>
+      <div class="step"><div class="n">STEP 03</div><h3 data-i18n="s3t">Tape out &amp; mine</h3><p data-i18n="s3p">Confirm your design and it is taped out as a circuit NFT. Mount it on a Behemoth or TapeOut processor and it starts earning $BEM from the ±7,200 BEM daily emission.</p></div>
+      <div class="step"><div class="n">STEP 04</div><h3 data-i18n="s4t">Explore the ecosystem</h3><p data-i18n="s4p">Trade on ecosystem exchanges, publish an on-chain site with TapeNow, play circuit games, or hang out with the community — all in the directory below.</p></div>
+    </div>
+  </section>
+
+  <!-- LATEST + NEWS -->
+  <section id="terbaru">
+    <div class="two-col">
+      <div>
+        <div class="sec-head"><h2 data-i18n="latest_h">Latest Additions</h2></div>
+        <p class="sec-sub" data-i18n="latest_sub">The four newest additions on tapeout.link.</p>
+        <div class="mini-grid">
+          <a class="mini" href="https://tapegame.org/" target="_blank" rel="noopener"><div class="tagrow"><span class="tag tag-off">Official</span><span class="tag tag-new">New</span></div><h3>🎮 TapeGame</h3><p data-i18n="m1p">A live interactive game studio by TapeOut Labs for TikTok LIVE streamers in the Middle East &amp; North Africa — viewers join in real time, PK modes included. Published by UStar.</p></a>
+          <a class="mini" href="https://tapemonkey.world/town/?view=walk" target="_blank" rel="noopener"><div class="tagrow"><span class="tag tag-new">New</span></div><h3>🐒 Signal Town · TAPEMONKEY</h3><p data-i18n="m2p">A 3D neighbourhood prototype where eight monkeys live. Pick one in the plaza, walk around, meet friends, and visit ecosystem projects like TapeCircle &amp; TapeSwarm.</p></a>
+          <a class="mini" href="https://1-1249-open.tapekit.org/" target="_blank" rel="noopener"><div class="tagrow"><span class="tag tag-new">New</span></div><h3>🐱 Feeding Diary</h3><p data-i18n="m3p">A stray-cat feeding charity diary built on TapeCode: 70+ feedings over two months, with photos and all 13 donation records public and verifiable.</p></a>
+          <a class="mini" href="https://usezhen.xyz/" target="_blank" rel="noopener"><div class="tagrow"><span class="tag tag-new">New</span></div><h3>Zhen</h3><p data-i18n="m4p">A circuit originality checker: paste any circuit to see whether it is an original or a copy and which earlier version came first. Check before you pay. An X Layer × TapeOut hackathon entry.</p></a>
+        </div>
+      </div>
+      <div>
+        <div class="sec-head"><h2 data-i18n="news_h">Top 24 Hours</h2><span class="count">tapeout.link/news</span></div>
+        <p class="sec-sub" data-i18n="news_sub">Today's most talked-about ecosystem news, with point scores from the source.</p>
+        <ol class="news">
+          <li><a href="https://tapeout.link/news/2129563420173451478" target="_blank" rel="noopener"><span class="rk">1</span><span class="t">TapeYield launches mining rental marketplace on X Layer</span><span class="pts">72 pts</span></a></li>
+          <li><a href="https://tapeout.link/news/2129572718278537358" target="_blank" rel="noopener"><span class="rk">2</span><span class="t">OpenYouTape review: watch videos without sign-up or wallet</span><span class="pts">60 pts</span></a></li>
+          <li><a href="https://tapeout.link/news/2129600959190081723" target="_blank" rel="noopener"><span class="rk">3</span><span class="t">Community newcomer writes week-long TapeOut experience</span><span class="pts">55 pts</span></a></li>
+          <li><a href="https://tapeout.link/news/2129360927015252220" target="_blank" rel="noopener"><span class="rk">4</span><span class="t">TapeCode-built PC game SUNCROWN opens to the public</span><span class="pts">55 pts</span></a></li>
+          <li><a href="https://tapeout.link/news/2128666365783347526" target="_blank" rel="noopener"><span class="rk">5</span><span class="t">OwlGate update: cheapest miner at 0.0252 BNB</span><span class="pts">45 pts</span></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEM -->
+  <section id="bem">
+    <div class="sec-head"><h2>Proof of Design &amp; $BEM</h2></div>
+    <p class="sec-sub" data-i18n="bem_sub">On TapeOut, “mining” is not a race of empty hashes — you mine with design. The circuit you create and tape out on-chain is the machine.</p>
+    <div class="facts">
+      <div class="fact-card">
+        <h3 data-i18n="bem_facts">$BEM Facts</h3>
+        <table class="fact-table">
+          <tr><td data-i18n="f_name">Name / Token</td><td><b>$BEM</b> — TapeOut Protocol</td></tr>
+          <tr><td>Chain</td><td>BNB Smart Chain (BSC)</td></tr>
+          <tr><td data-i18n="f_contract">Contract</td><td><span class="copyrow"><span class="mono">0x5ce033b2bfca3af30b3e8c8457deaf776a8b695a</span><button type="button" class="copybtn" id="copyBtn" data-i18n="copy">Copy</button></span></td></tr>
+          <tr><td data-i18n="f_supply">Max supply</td><td>21,000,000 BEM</td></tr>
+          <tr><td data-i18n="f_emission">Emission</td><td data-i18n="f_emission_v">±7,200 BEM / day, halving every ±4 years</td></tr>
+          <tr><td data-i18n="f_who">Who mines</td><td data-i18n="f_who_v">Only Behemoth (P=6) &amp; TapeOut (P=1) processors. Community transistors do not mine.</td></tr>
+          <tr><td data-i18n="f_parts">Base parts</td><td>NAND &amp; LATCH — all logic is built from these two gates</td></tr>
+          <tr><td data-i18n="f_founder">Founder</td><td>Blonskr — the protocol's first announcements came from his X account</td></tr>
+        </table>
+      </div>
+      <div class="fact-card">
+        <h3 data-i18n="bem_how">How Proof of Design works</h3>
+        <div class="flow">
+          <div class="fstep"><div class="dot"><i>1</i></div><div class="fbody"><h4 data-i18n="h1t">Mint parts</h4><p data-i18n="h1p">Pick up NAND and LATCH transistors — the raw material of every TapeOut circuit.</p></div></div>
+          <div class="fstep"><div class="dot"><i>2</i></div><div class="fbody"><h4 data-i18n="h2t">Wire &amp; test</h4><p data-i18n="h2p">Connect gates on the canvas into a logic function. The simulator previews your hashrate score and gate count before you commit.</p></div></div>
+          <div class="fstep"><div class="dot"><i>3</i></div><div class="fbody"><h4 data-i18n="h3t">Tape out</h4><p data-i18n="h3p">Confirm and your design is permanently taped out as a circuit NFT on BNB Chain — “tape-out” is the chip industry’s own term for a final design sent to fabrication.</p></div></div>
+          <div class="fstep"><div class="dot"><i>4</i></div><div class="fbody"><h4 data-i18n="h4t">The circuit mines</h4><p data-i18n="h4p">Mounted on a processor, your circuit receives a share of the daily $BEM emission by weight. Better design = bigger weight.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECTORY -->
+  <section id="direktori">
+    <div class="sec-head"><h2 data-i18n="dir_h">Ecosystem Directory</h2><span class="count" id="totalCount"></span></div>
+    <p class="sec-sub" data-i18n="dir_sub">All 107 sites from tapeout.link, grouped into 9 categories. Search by name or function, or filter by category. Every link opens the real site.</p>
+    <div class="dir-tools">
+      <div class="searchrow">
+        <div class="searchbox">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input type="search" id="q" data-i18n-ph="search_ph" placeholder="Search sites… e.g. mining, game, wallet, music" aria-label="Search sites" />
+        </div>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div id="dirRoot"></div>
+    <div class="empty" id="emptyBox"><p data-i18n="empty">No sites match. Try another keyword or reset the filter.</p></div>
+  </section>
+
+  <!-- DEWEB -->
+  <section id="deweb">
+    <div class="sec-head"><h2>DeWEB &amp; tape://</h2></div>
+    <p class="sec-sub" data-i18n="deweb_sub">The most radical part of TapeOut: websites stored inside on-chain circuit containers. Their addresses look like 4246.0 or tape://11636.0.tape — no server, no DNS. The browser reads files straight from BNB Chain and verifies their SHA-256 hashes. Open them via the TapeKit gateway, the Tape DeWEB extension, or publish with TapeNow. Many entries here carry the DeWEB tag because their whole front end lives on-chain.</p>
+    <div class="steps" style="grid-template-columns:repeat(3,1fr)">
+      <div class="step"><div class="n">GATEWAY</div><h3>TapeKit</h3><p data-i18n="d1p">The public tape:// gateway — type an on-chain address and the site opens in a normal browser, read straight from the chain by a service worker.</p></div>
+      <div class="step"><div class="n">PUBLISH</div><h3>TapeNow</h3><p data-i18n="d2p">Publish a site on-chain: upload a ZIP or import from GitHub/Vercel, write to BSC, X Layer or Base, then verify every file. Free public beta.</p></div>
+      <div class="step"><div class="n">BROWSE</div><h3>TapeWeb</h3><p data-i18n="d3p">A network-wide scan of DeWEB sites — every record opens its site directly.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="foot1">This directory is an independent roundup of tapeout.link as of 7 December 2026 — not the official TapeOut site. Descriptions are condensed from the source page; always check each site for current details. Some entries are community works and unaudited experiments — do your own research before connecting a wallet or transacting.</p>
+    <p class="src">SOURCE: https://tapeout.link/ · 107 SITES · 9 CATEGORIES · SNAPSHOT 2026-12-07</p>
+  </div>
+</footer>
+<script>
+var CATS = [
+ {id:"official", en:"Official", zh:"官方入口", sub:{en:"The protocol's front doors — official site, founder, and core team tooling.", zh:"协议的官方入口——官网、发起人与核心工具。"}},
+ {id:"data", en:"On-chain Data", zh:"链上数据", sub:{en:"Dashboards, explorers and data maps read straight from the chain.", zh:"直接读链的仪表盘、浏览器与数据地图。"}},
+ {id:"exchange", en:"Exchanges & Markets", zh:"交易所", sub:{en:"Where $BEM, transistors, circuits and miners trade — order books, AMMs and OTC.", zh:"交易 $BEM、晶体管、电路与矿机的地方。"}},
+ {id:"mining", en:"Circuit Mining", zh:"电路挖矿", sub:{en:"Tooling to build, simulate, verify and manage Proof of Design miners.", zh:"组装、模拟、验证与管理矿机的工具。"}},
+ {id:"apps", en:"On-chain Apps", zh:"链上应用", sub:{en:"The ecosystem's biggest shelf: real apps whose front end or logic lives inside circuit containers.", zh:"生态最大的板块：前端或逻辑活在电路容器里的应用。"}},
+ {id:"community", en:"Community", zh:"社区", sub:{en:"Forums, official channels, honor boards and community portals in several languages.", zh:"论坛、官方频道、荣誉榜与多语言社区门户。"}},
+ {id:"comms", en:"On-chain Comms", zh:"链上通讯", sub:{en:"Encrypted messaging stored in your own circuit containers — no central server.", zh:"加密消息存进你自己的电路容器，无中心服务器。"}},
+ {id:"games", en:"Circuit Games", zh:"电路链游", sub:{en:"Games whose brains are real TapeOut circuits — from Gomoku against a Behemoth to a one-file on-chain battle royale.", zh:"大脑由真实 TapeOut 电路驱动的游戏。"}},
+ {id:"intel", en:"On-chain Intelligence", zh:"链上智能", sub:{en:"The wildest experiments: Linux running on BNB Chain, a car driven by 21 NAND gates, and on-chain AI agents.", zh:"最疯狂的实验：在 BNB Chain 上跑 Linux、21 个 NAND 门开车、链上 AI。"}}
+];
+function catName(c,lang){ return lang==="zh"?c.zh:c.en; }
+
+var SITES = [
+ // OFFICIAL
+ {n:"TapeOut",u:"https://tapeout.net/",c:"official",t:["off"],d:"The official on-chain tape-out protocol: mint NAND / LATCH parts, wire circuits on the canvas, then tape them out as circuit NFTs."},
+ {n:"Blonskr · X",u:"https://x.com/blonskr",c:"official",t:["off"],d:"The TapeOut founder's account. Protocol announcements, feature launches and big decisions always appear here first."},
+ {n:"TapeHub.ai",u:"https://tapehub.ai/",c:"official",t:["off","hot"],d:"The ecosystem launchpad: anyone can create a mining coin project (BEM / BNB / USD1 pools); graduating means pairing to PancakeSwap with permanently locked liquidity, 95% of tokens mined."},
+ {n:"TapeKit",u:"https://tapekit.org/",c:"official",t:["off"],d:"The public tape:// gateway — sites stored in circuit containers open in a normal browser. Content is read straight from BNB Chain and its hash verified in the browser."},
+ {n:"TapeCode.ai",u:"https://tapecode.ai/",c:"official",t:["off","new"],d:"The official AI app builder: describe an app in one sentence, get a contract + front end, published in ±10 minutes. Contracts are owned by your circuit container, not the deployer wallet."},
+ {n:"TapeRelay",u:"https://taperelay.com/",c:"official",t:["off","new"],d:"A decentralized file & messaging network (joint XIP proposal with X Layer): upload/download without transactions, files chunked into 1 MiB pieces named by SHA-256, nodes store only ciphertext. Alpha, 5 official nodes."},
+ {n:"TapeGame",u:"https://tapegame.org/",c:"official",t:["off","new"],d:"A live interactive game studio by TapeOut Labs for TikTok LIVE streamers (Middle East & North Africa) — viewers play in real time, PK modes included. Published by UStar."},
+ // DATA
+ {n:"TapeOut Protocol Data",u:"https://tapeout.work/",c:"data",t:[],d:"The protocol data panel (TapeOut Labs): processor & circuit counts, mint progress, BEM trading, airdrop claims, activity heatmap — plus the status of the on-chain Linux machine. 11 languages + public API."},
+ {n:"TapeOut VIP",u:"https://tapeout.vip/",c:"data",t:[],d:"A real-time dashboard of the whole mining network: miner count, verified/unverified weight, BEM mined so far out of the 21M cap, the 7,200 BEM daily emission, and the BEM price. CN/EN/KR available."},
+ {n:"TapeWeb · DeWEB Viewer",u:"https://web.tapeout.link/",c:"data",t:["hot"],d:"A scan board of every DeWEB site on the network — each record opens its on-chain site directly."},
+ {n:"TapeOutScan",u:"https://tapeoutscan.io/",c:"data",t:["hot","new"],d:"A public TapeOut data explorer: commitments, tape-outs, launches, leaderboards, transfers and hashrate per address — each linked to the original transaction proof on BNB Chain. Independent."},
+ {n:"FabX Miner Desk",u:"https://fabx.leolabs.me/",c:"data",t:["new"],d:"A read-only dashboard by Leo Labs answering 'is it worth adding hashrate today?' — figures read live from X Layer, plus a beginner's guide and machine-buying FAQ."},
+ {n:"TapeOut Atlas",u:"https://www.tapeout-atlas.online/",c:"data",t:["new"],d:"See the whole Proof of Design board as one chip: champion circuits loaded from BNB Chain, simulated gate by gate in the browser, with history curves & holder distribution."},
+ // EXCHANGE
+ {n:"TapeOut Market",u:"https://tapeout.market/",c:"exchange",t:[],d:"The ecosystem market & services platform: real-time part and circuit prices, the BEM order book, miners and containers, an AI advisor, plus a solid beginner's guide."},
+ {n:"Firsto TapeOut",u:"https://tapeout.firsto.ai/",c:"exchange",t:[],d:"A professional trading terminal (v2.1): real-time transistor & circuit quotes, order book, batch orders, limit/market — plus market cap, 24h volume, holders, and supply/burn statistics."},
+ {n:"SILICON X",u:"https://siliconx.top/",c:"exchange",t:[],d:"A one-stop TapeOut ecosystem service: BEM trading, transistor trading, miner trading & assembly, mining management, and yield claims."},
+ {n:"TapeOut Club",u:"https://tapeout.club/",c:"exchange",t:[],d:"A non-custodial multi-venue exchange for transistor & circuit NFTs, orders aggregated from the official market and its own book — plus a network-wide hashrate summary from real on-chain data."},
+ {n:"PancakeSwap · BEM Pairs",u:"https://pancakeswap.finance/swap?outputCurrency=0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695a",c:"exchange",t:[],d:"The biggest AMM on BSC and home of BEM's main liquidity pools (BEM/USDT and BEM/WBNB). The link pre-fills BEM as the target token — handy for swapping straight from the pool."},
+ {n:"BEM OTC",u:"https://bemotc.com/",c:"exchange",t:[],d:"A decentralized BEM / USDT order market on BNB Smart Chain for OTC-style listing and matching."},
+ {n:"BEM Terminal",u:"https://yuequan123.com/bem/",c:"exchange",t:["new"],d:"An on-chain terminal combining BEM market data and instant swaps: price, liquidity, 24h volume, 1m–1d candles, and a per-transaction feed — computed from the PancakeSwap V3 pool. No extra fees. Independent."},
+ {n:"TAPELIQUID",u:"https://11636-0.tapekit.org/",c:"exchange",t:["new","deweb"],d:"A trading desk whose entire front end lives in one on-chain container: BEM spot, perpetuals (no funding fee), transistor & circuit spot, a minting workshop, locks, and monthly BEM buyback-burn."},
+ {n:"TapeOut Pro",u:"https://tapemkt.com/",c:"exchange",t:["new"],d:"A multi-asset trading desk + circuit rental: NAND/LATCH spot, a network-wide aggregated circuit market, per-unit machine rental in BNB, earnings leaderboards, and four-currency pump-style launches."},
+ {n:"TapeUP",u:"https://tapeup.io/zh/trade",c:"exchange",t:["new"],d:"A TAP20 trading market and cross-chain ledger client for the TapeOut DeWEB protocol, with a PoB trading engine: instant buys, bid reservoirs, and builder incentives."},
+ {n:"OwlGate",u:"https://owlgate.xyz/",c:"exchange",t:["new"],d:"A BEM miner marketplace: live prices, one-tap buys, floor sweeps, and WBNB offers on any miner via Seaport 1.6 — BNB stays in your wallet until an offer is accepted. 0.75% fee."},
+ // MINING
+ {n:"GatePilot",u:"https://tapeout.vibedegens.com/",c:"mining",t:[],d:"An all-in-one PoD mining & rental platform: create reference circuits for official challenges, tape out on site, manage mainnet miners, and rent miners out by the hour on the rental market."},
+ {n:"TapeOut Build",u:"https://tapeout.build/",c:"mining",t:[],d:"Work it out before you tape out: assemble circuits with drag & drop, run simulations, preview hashrate score and gate usage — with BLIF export."},
+ {n:"Circuit Verifier",u:"https://tapeout.pro/verifier",c:"mining",t:[],d:"Checks a taped-out circuit against the on-chain reference implementation across ALL possible inputs — not just the protocol's 256 sample vectors. Any mismatch comes with the proof input."},
+ {n:"TapeLens",u:"https://tapelens.xyz/",c:"mining",t:["new"],d:"A miner configuration desk: start from a budget, compare TapeOut vs Behemoth processor cost & output, and get an executable configuration with base weight estimates & leaderboard bonuses."},
+ {n:"Fab X",u:"https://fabx.tech/",c:"mining",t:["new"],d:"Circuit design and a miner market on X Layer: build with NAND & LATCH, see how a design becomes a miner, and browse the transistor & circuit markets."},
+ {n:"TapMine",u:"https://tapemine.com/",c:"mining",t:["new"],d:"A community mining pool: combine TapeOut and Behemoth NAND & LATCH to build miners together, then split BEM revenue into transferable receipts on BNB Chain."},
+ {n:"Forgeout",u:"https://forgeout.xyz/",c:"mining",t:["new"],d:"A TapeOut circuit compiler: feed in a spec or netlist, get a smaller & shallower equivalent circuit with an equivalence proof, ready as X Layer tape-out calldata. 22 verified circuits listed."},
+ {n:"Foreman",u:"https://foreman-eight-beta.vercel.app/",c:"mining",t:["new"],d:"Due diligence before buying a miner: evidence-based copy checks and price ranges for every listing — 34,054 results published, plus Telegram alerts and a market API."},
+ // APPS
+ {n:"HashPort",u:"https://hashport.ai/",c:"apps",t:[],d:"Stores dApp & DeFi front ends on BNB Chain: the wallet verifies every byte, the site is owned by a circuit container NFT (its holder is the admin), drag & drop uploads like FTP."},
+ {n:"On-chain Site Browser",u:"https://tapeout.link/tapekit/",c:"apps",t:[],d:"tapeout.link's built-in DeWEB browser: type an on-chain address and the kernel reads the whole site straight from BNB Chain and runs it in a sandbox — no domain, no DNS, every file SHA-256 checked."},
+ {n:"Fab · On-chain Circuit Map",u:"https://tapeout.space/",c:"apps",t:[],d:"A community-made map of TapeOut sites: every site on BNB Chain drawn as a soldered module on a schematic — draggable, clickable, filterable by processor & category. Index refreshed every few minutes."},
+ {n:"One-Click Container",u:"https://id.tapeout.link/",c:"apps",t:["new"],d:"An on-chain container factory: create a TapeOut container at the cheapest cost in one click — mint, tape out, and activate the container."},
+ {n:"8.888 · DeWEB Vanity Market",u:"https://8-888.tapekit.org/",c:"apps",t:["new","deweb"],d:"A DeWEB vanity-number mall from the official market: search by number/tag, sort by price & category, each card marks whether the number can mine and its hashrate. All data read from chain."},
+ {n:"Tape DeWEB Extension",u:"https://ex.tapeout.link/",c:"apps",t:["new"],d:"A browser extension that opens on-chain sites like normal web pages: type 1.8 or 1.8.tape, content cross-checked by SHA-256 across many nodes. Only 2 permissions, no analytics. ±75 KB, Chromium."},
+ {n:"TapeStar",u:"https://12566-30.tapekit.org/",c:"apps",t:["new","deweb"],d:"A non-custodial mining planning & execution layer: enter a budget & slippage tolerance, get three combinations computed across the order book, then execute six steps — every transaction confirmed by your wallet."},
+ {n:"2.894 · Prediction Market",u:"https://2-894.tapekit.org/",c:"apps",t:["new","deweb"],d:"A prediction market packed into an on-chain container: swipe markets like a feed, hold the YES/NO side to bet. BEM/BNB/BTC/ETH price markets settle from on-chain average prices; market makers earn 0.5% of every bet."},
+ {n:"Halve · PT / YT Liquidity",u:"https://halve.network/",c:"apps",t:["new"],d:"A TapeOut liquidity layer: verified miners split by expiry date into PT (quoted in BNB) and YT (quoted in $BEM, claims mining yield until expiry). Currently on BSC testnet."},
+ {n:"TapeID",u:"https://282-732.tapekit.org/tapeid/",c:"apps",t:["new","deweb"],d:"Turn your TapeOut circuit into a coin on Base in one click via Clanker v4. 1% trading fee: 0.64% to the circuit creator, 0.16% $BEM buyback, 0.2% to Clanker."},
+ {n:"288.732 · Authenticator",u:"https://288-732.tapekit.org/",c:"apps",t:["new","deweb"],d:"A 2FA code generator (TOTP) living in an on-chain container, Google Authenticator compatible. AES-256-encrypted passkey backups are written to your own container — ±750 bytes for 30 accounts. No server, no analytics."},
+ {n:"BEMine",u:"https://bemine.cc.cd/",c:"apps",t:["new"],d:"A miner co-ownership platform: every machine is split into 100 shares, subscriptions from 1 share. Yield is pooled and claimed per share; big decisions go to a holder vote."},
+ {n:"TapeNow",u:"https://tapenow.dev/",c:"apps",t:["new"],d:"Publish a site on-chain: upload a ZIP or import from GitHub/Vercel, write to BSC / X Layer / Base, verify files one by one, and serve it at a normal HTTPS address. Free public beta, 50 seats/day."},
+ {n:"SonicMint · On-chain Music",u:"https://music.tapeout.link/",c:"apps",t:["new"],d:"An on-chain music publishing platform on X Layer with no server: audio stored in TapeOut containers, paid songs encrypted and bought once with OKB, royalties settled instantly by smart contract."},
+ {n:"tapeXO",u:"https://tapexo.app/",c:"apps",t:["hot","new"],d:"A wallet-free X giveaway tool, built on TapeOut and drawn on X Layer: the list is frozen & hashed to the contract, commit-reveal produces a winner anyone can verify. Free up to 300 participants."},
+ {n:"IGNIX",u:"https://ignix.bot/",c:"apps",t:["new"],d:"A fair-launch platform on X Layer: pool creation, token launch and locking in one flow — page figures read from chain, not project reports. Plus vaults, farming, and miner fragments."},
+ {n:"TapeLaunch",u:"https://tapelaunch.ai/",c:"apps",t:["new"],d:"Publish a 'site + token' together: build a project with AI, preview it, then release both at once — the site can call its own project token contract directly. 1% trading tax."},
+ {n:"SnapVault",u:"https://snapvault.cc/",c:"apps",t:["new"],d:"A social album on X Layer with timed paid images: creators set a price & viewing duration, images burn after being opened. Publish to the creator plaza or send privately to one person."},
+ {n:"TapeAI · Circuit Prosecutor",u:"https://tapeai.net/",c:"apps",t:["new"],d:"Turns an Agent's authorization bounds into a circuit minted as an asset: each 'prosecutor' circuit carries an identity, decision logic & permission scope for judging inter-Agent requests. First batch 8,888 units."},
+ {n:"XuanJi · On-chain Divination",u:"https://117-3.tapekit.org/",c:"apps",t:["new","deweb"],d:"An on-chain divination platform: taiji readings frame your direction & timing, every hexagram recorded on-chain so it can be verified and traced back. A BEM music page lives in the same container."},
+ {n:"TalonLend",u:"https://talonlend.xyz/",c:"apps",t:["new"],d:"A BEM lending market: post BEM as collateral to borrow stablecoins. Currently on BNB Chain & X Layer testnets, complete with dashboard, position views, and a test-token faucet."},
+ {n:"BEM.city",u:"http://ddns.bem.city/",c:"apps",t:["new"],d:"A .BEM domain resolution gateway: translates .bem names to the corresponding on-chain site with verification — an alternative entrance besides DeWEB."},
+ {n:"DeWEB Desktop",u:"https://1-2-399.tapeout.site/",c:"apps",t:["new"],d:"A desktop-style tool on DeWEB: a component library, multi-window desktop, and file management in one on-chain container for organizing & previewing on-chain site files."},
+ {n:"Tape Mecha Lab",u:"https://tapemecha.com/",c:"apps",t:["new"],d:"A collaborative mecha creation lab: 21 body parts, each claimed by one person who submits an idea, then made into a work by the lead creator. First season free."},
+ {n:"TapeLock",u:"https://8-2-436.tapekit.org/",c:"apps",t:["new"],d:"Rule-based escrow: the 'who gets paid' rules are compiled into a TapeOut circuit on X Layer and settled once conditions are met — anyone can trigger it, nobody can change the verdict. For freelancers whose invoices get withheld."},
+ {n:"TapeTeam",u:"https://team.tapexo.app/",c:"apps",t:["new"],d:"Automatic on-chain team revenue sharing: create a team, invite members, split revenue by custom ratios & cycles with rules recorded on-chain."},
+ {n:"TapeHermes",u:"https://dashboard.tapehermes.xyz/",c:"apps",t:["new"],d:"A pay-per-call API for TapeOut sites: the provider's key stays on its own server, verification runs on-chain, pricing is self-set, payments via X Layer."},
+ {n:"Voxro",u:"https://voxro.shieldsuite.xyz/",c:"apps",t:["new"],d:"Attention escrow by ShieldSuite on X Layer: the asker locks a deposit, the answerer is paid for replying on time, automatic refund otherwise. Plus a priority inbox."},
+ {n:"YouTape",u:"https://www.youtape.app/",c:"apps",t:["new"],d:"An open-source decentralized film system: build a streaming site for under 10 USDC, film pages & data stored in on-chain containers, viewers watch without registering."},
+ {n:"TikTap",u:"https://tiktap.trade/",c:"apps",t:["new"],d:"A web-based trading terminal (labelled demo) putting orders, positions & quotes on one page — a TapeOut X Layer accelerator program project, released with source code."},
+ {n:"Bylaw",u:"https://bylaw-build.vercel.app/",c:"apps",t:["new"],d:"A shared-savings & shared-pool terminal whose payout rules are locked in a contract so nobody can move the money. Experimental version, unaudited — start with small amounts."},
+ {n:"Referee",u:"https://nandorrefund.vercel.app/",c:"apps",t:["new"],d:"Milestone escrow that compiles freelance & bounty payment terms into a TapeOut circuit, issuing RELEASE / REFUND / SPLIT 50/50 verdicts. Five jobs settled on mainnet; every verdict can be replayed."},
+ {n:"TapeBounty",u:"https://tapebounty.vercel.app/",c:"apps",t:["new"],d:"An on-chain bounty board: eight open bounties paid in real OKB, no off-chain judges — the chain decides. Its flagship bounty: an 8-input 2-output bid selector for the Agent routing stack."},
+ {n:"Zhen",u:"https://usezhen.xyz/",c:"apps",t:["new"],d:"A circuit originality checker: paste any circuit to see whether it is an original or a copy and which version came first — check before you pay. Built for the X Layer × TapeOut hackathon."},
+ // COMMUNITY
+ {n:"Official Telegram",u:"https://t.me/TapeOutnet",c:"community",t:["off"],d:"The TapeOut Telegram community — announcements, progress updates and daily discussion gather here."},
+ {n:"BEM Community",u:"https://www.bem.community/",c:"community",t:[],d:"An independent community portal (Mine. Build. Compute.) around BEM, Proof of Design mining, circuits, miners, and TapeOut's emerging compute economy. States it is not affiliated with the project."},
+ {n:"Silicon Bất Tử",u:"https://giang.me/tapeout",c:"community",t:[],d:"An interactive explainer from the Vietnamese community: a clickable & draggable page explaining what the TapeOut Protocol actually does. Switchable to English & Mandarin."},
+ {n:"Community Honors",u:"https://tapeout.best/",c:"community",t:["new"],d:"A community honor board (unofficial): submit works, tutorials, or activity notes; the community index is computed from 60% contribution + 25% recognition + 15% sustained participation, ranked over 30/90 days. Followers & assets are not counted."},
+ {n:"Lubian Forum",u:"https://forum.lubian.site/",c:"community",t:["new"],d:"A Mandarin-language community forum for the TapeOut protocol (community prototype, unofficial): board posts, full-text search, BEM tips & red packets after wallet login, bounties with on-chain BEM escrow, and a second-hand market."},
+ {n:"TapeCircle",u:"https://tapecircle.space/",c:"community",t:["new"],d:"A Web3 social space that starts from chat then weaves friends, communities & creations together — with short videos and topic feeds, automatic recognition of tape links, and one-click node launch."},
+ {n:"Feeding Diary",u:"https://1-1249-open.tapekit.org/",c:"community",t:["new"],d:"A stray-cat feeding charity diary built on TapeCode: 70+ feedings in two months, photos and 13 donation records, all public & verifiable."},
+ // COMMS
+ {n:"TapeChat",u:"https://chat.tapeout.link/",c:"comms",t:[],d:"End-to-end encrypted messaging between TapeOut circuit containers (beta): every message is written to the sender's own on-chain container and verified against the chain. Needs a desktop browser + wallet extension."},
+ {n:"TAPQQ",u:"https://1-888.tapekit.org/",c:"comms",t:["deweb"],d:"A TapeSend on-chain messaging app styled like a classic QQ window. The whole front end lives in on-chain container 1.888.tape — manifest & service worker included, installable as an app."},
+ {n:"DeQQ",u:"https://deqq.pages.dev/",c:"comms",t:[],d:"A standalone TapeSend client (V0.1.0): add friends via container address and exchange instant messages — wallet as identity, container as inbox. Runs on BNB, X Layer & Base; messages encrypted locally."},
+ {n:"TapeTape",u:"https://tapetape.org/",c:"comms",t:["off","new"],d:"Decentralized encrypted messaging on the TapeRelay network, privacy & security first, with a built-in wallet, red packets, and transfers. Desktop client available; node registration open."},
+ {n:"TapeRelay Network",u:"https://taperelay.com/",c:"comms",t:["new"],d:"A decentralized file & messaging network with client-side verification: content lives in TapeOut containers and is checked in the browser. Five public official nodes, plus developer guides & a console."},
+ // GAMES
+ {n:"Black Myth: Behemoth",u:"https://tapeoutscan.io/games/black-myth-tapeout/",c:"games",t:[],d:"An action game whose boss brain is seven TapeOut circuits — the circuits pick the moves, the browser executes the animation & damage, and you can watch the netlist evaluate live. Playable as a guest."},
+ {n:"Gomoku vs a Circuit",u:"https://tapeoutscan.io/games/gomoku/",c:"games",t:[],d:"15×15 Gomoku against a real circuit, Behemoth #2121 (56 NAND · 6-bit comparison). After you move, the signal travels across the netlist — every node is a real pin or NAND gate."},
+ {n:"BEM Office",u:"https://burnbem.ai/",c:"games",t:[],d:"An on-chain mini-game turning 'slacking off at the office' into a simulation: pick one of four BEM base salaries, hide in an office, and whoever isn't caught splits the bonus. Currently simulation mode."},
+ {n:"SparkDraw",u:"https://tapeout.cc.cd/",c:"games",t:[],d:"A paid on-chain number draw in $BEM: three bet levels (5/10/50 BEM), 10,000 tickets per round, closing at 9,500 sold. The draw verifies drand randomness then computes it through an on-chain processor."},
+ {n:"TAPE STRIKE",u:"https://1-894.tapekit.org/",c:"games",t:["deweb"],d:"An FPS on a wafer: bugs crawl out of the die — exterminate them and survive as long as possible. The whole game, 3D engine & fonts live in one on-chain container (six files)."},
+ {n:"BURNBEM Arcade",u:"https://1688-0.tapekit.org/",c:"games",t:["deweb"],d:"A DeWeb arcade lobby: four on-chain games ready to play (BEM Office, TAPE STRIKE, NIBBLE, RAIDEN) plus an uploader that writes web pages to a TapeOut container. No traditional servers & CDN."},
+ {n:"RAIDEN",u:"https://5182-30.tapekit.org/",c:"games",t:["deweb"],d:"A vertical bullet shooter living in a single on-chain file: a 3-tier × 12-stage campaign, endless, and boss-rush modes; 37 aircraft, 10 weapons, 24 bosses. All graphics & audio generated from code. Keyboard & touch."},
+ {n:"Dealer-less Hold'em",u:"https://1-1031.tapekit.org/",c:"games",t:["new","deweb"],d:"On-chain Texas Hold'em with no dealer: the table shuffles together, only you can decrypt your hole cards, the contract settles in BEM from receipts signed by all players. 44 files, all on-chain."},
+ {n:"NEON CITADEL",u:"https://40-865.tapekit.org/",c:"games",t:["new","deweb"],d:"A native WebGL 2 tactical survival game that works offline: the whole game is a single on-chain file (index.html) — open and play, no server, no network."},
+ {n:"BEM ROYALE",u:"https://14031-30.tapekit.org/",c:"games",t:["new","deweb"],d:"Three games in one container: a 12-player top-down battle royale, a PvE loot-and-extract mode, and a dungeon maze race. Everything priced in gate (1 BEM = 100,000,000 gate) with on-chain deposits/withdrawals."},
+ {n:"TAPEQUEST 99",u:"https://16-68.tapekit.org/",c:"games",t:["new","deweb"],d:"An original TapeOut-themed pixel platformer — plain canvas, free, no token: 9 worlds, 99 levels. NAND gates, LATCH lighthouse checkpoints, and circuit-repair terminals containing real logic (inverters, half adders, decoders…)."},
+ {n:"EMBERWORLD",u:"https://emberworld.net/",c:"games",t:["new"],d:"A 2.5D adventure world in the making: circuit collaboration is its core gameplay, with the EmberWorld Pass driving exploration progress."},
+ {n:"TapePetDao",u:"https://tapepet.net/",c:"games",t:["new"],d:"A cultivation (xianxia) game with a TapeOut circuit core: secret-realm selection, alchemy upgrades, and six technique volumes form the training path. N/L parts can be minted; 15-day open beta."},
+ {n:"Gold Miner & Grid Master",u:"https://5878-0.tapekit.org/",c:"games",t:["new","deweb"],d:"Two mini-games in one on-chain container: gold-mine management and grid puzzle collections (sudoku, crosswords), made by a community member with TapeCode."},
+ {n:"TapePlay",u:"https://tapeplay.app/",c:"games",t:["new"],d:"A card & board game hall: Texas Hold'em, Guandan, mahjong, Dou Dizhu, blackjack, and baccarat — against humans or bots. Beta uses free points, no cash-out; sign-up gets 3,000 points."},
+ {n:"TapeFly",u:"https://tapefly.xyz/run",c:"games",t:["new"],d:"A 3D microscopic-lab action roguelike: modify a mechanical fly with a NAND-trigger brain, defeat MATRIARCH-08, then tape out on X Layer. Workshop, arena & research pages — playable without a wallet."},
+ {n:"Chipet",u:"https://chipet.web3book.io/walk",c:"games",t:["new"],d:"An on-chain electronic pet: every Chipet is bound to one TapeOut circuit, feeding, playing & battling recorded on-chain, battle outcomes decided by on-chain evaluation."},
+ {n:"Ant Nest Wars",u:"https://antnestwars.com/",c:"games",t:["new"],d:"A pixel ant card game: hatch ants, merge & upgrade, battle three lanes daily and advance the season pass. Built by a community member with TapeLaunch in two days; 250 wallets joined the test."},
+ {n:"Signal Town · TAPEMONKEY",u:"https://tapemonkey.world/town/?view=walk",c:"games",t:["new"],d:"A 3D environment prototype where eight monkeys live: pick one in the plaza, walk around and meet friends, and visit TapeOut ecosystem projects, TapeCircle, TapeSwarm, and more."},
+ // INTEL
+ {n:"Linux on BNB Chain",u:"https://tapeout.net/linux.html",c:"intel",t:[],d:"The first Linux running natively on an L1 mainnet: every RISC-V instruction of kernel 6.5.12 executed by real BNB Chain transactions, with 32 registers, all CSRs, and 16 MB of on-chain RAM. Open it and type commands like a real terminal."},
+ {n:"21 NAND Driver",u:"https://jogjohgoeg.github.io/nand-driver/",c:"intel",t:[],d:"A car driven by only 21 NAND gates, taped out as on-chain circuit #279 — every car on the track runs on its own netlist. Step through its gate signals, or pay BEM to run it one step on-chain."},
+ {n:"21 NAND Driver · DeWeb",u:"https://282-732.tapekit.org/",c:"intel",t:["hot","deweb"],d:"The on-chain home of 21 NAND Driver: one container holds the Arena v1 competition rules, a live interface & simulator for the Agents API control loop burned as circuit #283, the TapeOut gas ledger, and an LLM entrance."},
+ {n:"ncd2net",u:"https://282-732.tapekit.org/ncd2net",c:"intel",t:["deweb"],d:"Compiles pyncd chord diagrams into 2-input NAND netlists — diagram → fixed-point IR → Verilog → yosys/abc → netlist — then evaluates it gate by gate in the browser against a float model."},
+ {n:"Microduck",u:"https://jogjohgoeg.github.io/nand-driver/duck/brain.html",c:"intel",t:[],d:"A duck with a logic-gate brain: circuit #281 steers with 39 NAND gates, optionally combined with #282 for memory. Race the expert policy against the circuit brain and inspect its 39 gates frame by frame."},
+ {n:"LoomEscape",u:"https://brucelanlan.github.io/c3s-reflex-circuits/sim/#handheld",c:"intel",t:[],d:"Fruit-fly escape reflexes compiled into 173 NAND gates + 6 latches, its core firmware running as WebAssembly in the browser: play it like a handheld console, watch the gates, or switch to computing on BNB Chain."},
+ {n:"Perpetua",u:"https://h805846716.github.io/perpetua/",c:"intel",t:[],d:"Conway's Game of Life on a 16×16 toroidal grid compiled into circuit #2: 14,592 NAND gates — every evolution generation evaluated on the on-chain netlist and streamed live to the browser."},
+ {n:"BEM Clock",u:"https://fashen002.github.io/bem-clock/",c:"intel",t:[],d:"A seven-segment digital clock implemented at gate level: 2,165 gates, 2 inputs, 42 outputs, 24 bits of state — simulated gate by gate in the browser as it runs."},
+ {n:"TapeOutTank",u:"https://tapeouttank.vercel.app/",c:"intel",t:[],d:"An experiment storing the chip on-chain and running the tank off-chain: one tank, different circuit brains — Atlas (1,836 NAND), Swift (1,319), and Fly · 11. Watch, challenge, and step through every decision. No wallet, no on-chain fees."},
+ {n:"Zero · On-chain AI Agent",u:"https://tapezero.xyz/",c:"intel",t:["new"],d:"An AI agent that does crypto work for you: works out which token is real, blocks copycat contracts, then hands you an order card to decide on — every step recomputable on-chain. Covers BSC & X Layer."}
+];
+
+var I18N = {
+ en:{nav_start:"Start",nav_latest:"Latest",nav_bem:"About $BEM",nav_dir:"Directory",kicker:"Ecosystem Directory · Snapshot 7 Dec 2026",h1:'Everything <span class="hl">TapeOut</span>, in one place.',lede:"TapeOut is an on-chain tape-out protocol: you design circuits from NAND & LATCH gates, tape them out as NFTs, and those circuits mine $BEM through Proof of Design. This directory rounds up its whole ecosystem — 107 sites in 9 categories, from the official site to games that live entirely inside the blockchain.",st_sites:"listed sites",st_cats:"categories",st_chains:"chains: BSC · X Layer · Base",st_cap:"max $BEM supply",cta_dir:"Browse the Directory ↓",cta_official:"Official TapeOut Site ↗",start_h:"New to TapeOut? Start here",start_sub:"Four steps from zero to your first mining circuit.",s1t:"Learn the basics",s1p:"Read the interactive Silicon Bất Tử explainer or browse live protocol data on TapeOut Protocol Data — processor counts, circuits and mint progress, all read straight from the chain.",s2t:"Design a circuit",s2p:"On tapeout.net, mint NAND / LATCH parts and wire them on the canvas. Playing it safe? Simulate first in TapeOut Build and check with Circuit Verifier before paying the tape-out fee.",s3t:"Tape out & mine",s3p:"Confirm your design and it is taped out as a circuit NFT. Mount it on a Behemoth or TapeOut processor and it starts earning $BEM from the ±7,200 BEM daily emission.",s4t:"Explore the ecosystem",s4p:"Trade on ecosystem exchanges, publish an on-chain site with TapeNow, play circuit games, or hang out with the community — all in the directory below.",latest_h:"Latest Additions",latest_sub:"The four newest additions on tapeout.link.",news_h:"Top 24 Hours",news_sub:"Today's most talked-about ecosystem news, with point scores from the source.",bem_sub:"On TapeOut, “mining” is not a race of empty hashes — you mine with design. The circuit you create and tape out on-chain is the machine.",bem_facts:"$BEM Facts",f_name:"Name / Token",f_contract:"Contract",copy:"Copy",copied:"Copied ✓",f_supply:"Max supply",f_emission:"Emission",f_emission_v:"±7,200 BEM / day, halving every ±4 years",f_who:"Who mines",f_who_v:"Only Behemoth (P=6) & TapeOut (P=1) processors. Community transistors do not mine.",f_parts:"Base parts",f_founder:"Founder",bem_how:"How Proof of Design works",h1t:"Mint parts",h1p:"Pick up NAND and LATCH transistors — the raw material of every TapeOut circuit.",h2t:"Wire & test",h2p:"Connect gates on the canvas into a logic function. The simulator previews your hashrate score and gate count before you commit.",h3t:"Tape out",h3p:"Confirm and your design is permanently taped out as a circuit NFT on BNB Chain — “tape-out” is the chip industry's own term for a final design sent to fabrication.",h4t:"The circuit mines",h4p:"Mounted on a processor, your circuit receives a share of the daily $BEM emission by weight. Better design = bigger weight.",dir_h:"Ecosystem Directory",dir_sub:"All 107 sites from tapeout.link, grouped into 9 categories. Search by name or function, or filter by category. Every link opens the real site.",search_ph:"Search sites… e.g. mining, game, wallet, music",empty:"No sites match. Try another keyword or reset the filter.",all:"All",showing:"sites shown",deweb_sub:"The most radical part of TapeOut: websites stored inside on-chain circuit containers. Their addresses look like 4246.0 or tape://11636.0.tape — no server, no DNS. The browser reads files straight from BNB Chain and verifies their SHA-256 hashes. Open them via the TapeKit gateway, the Tape DeWEB extension, or publish with TapeNow. Many entries here carry the DeWEB tag because their whole front end lives on-chain.",d1p:"The public tape:// gateway — type an on-chain address and the site opens in a normal browser, read straight from the chain by a service worker.",d2p:"Publish a site on-chain: upload a ZIP or import from GitHub/Vercel, write to BSC, X Layer or Base, then verify every file. Free public beta.",d3p:"A network-wide scan of DeWEB sites — every record opens its site directly.",foot1:"This directory is an independent roundup of tapeout.link as of 7 December 2026 — not the official TapeOut site. Descriptions are condensed from the source page; always check each site for current details. Some entries are community works and unaudited experiments — do your own research before connecting a wallet or transacting.",m1p:"A live interactive game studio by TapeOut Labs for TikTok LIVE streamers in the Middle East & North Africa — viewers join in real time, PK modes included. Published by UStar.",m2p:"A 3D neighbourhood prototype where eight monkeys live. Pick one in the plaza, walk around, meet friends, and visit ecosystem projects like TapeCircle & TapeSwarm.",m3p:"A stray-cat feeding charity diary built on TapeCode: 70+ feedings over two months, with photos and all 13 donation records public and verifiable.",m4p:"A circuit originality checker: paste any circuit to see whether it is an original or a copy and which earlier version came first. Check before you pay. An X Layer × TapeOut hackathon entry."},
+ zh:{nav_start:"开始",nav_latest:"最新",nav_bem:"关于 $BEM",nav_dir:"目录",kicker:"生态目录 · 2026年12月7日快照",h1:'关于 <span class="hl">TapeOut</span> 的一切，一处收齐。',lede:"TapeOut 是链上流片协议：你用 NAND 与 LATCH 门设计电路，流片为 NFT，电路再通过 Proof of Design 挖出 $BEM。本目录收齐整个生态——107 个站点、9 个分类，从官方入口到完全活在区块链里的游戏。",st_sites:"个收录站点",st_cats:"个分类",st_chains:"条链：BSC · X Layer · Base",st_cap:"$BEM 最大供应量",cta_dir:"浏览目录 ↓",cta_official:"TapeOut 官网 ↗",start_h:"TapeOut 新手？从这里开始",start_sub:"四步，从零到你的第一台挖矿电路。",s1t:"先懂基础",s1p:"读 Silicon Bất Tử 的交互式科普，或在 TapeOut Protocol Data 看实时协议数据——处理器数量、电路与铸造进度，全部直接读链。",s2t:"设计电路",s2p:"在 tapeout.net 铸造 NAND / LATCH 元件并在画布上连线。稳妥起见：先在 TapeOut Build 模拟，再用 Circuit Verifier 核查，然后再付流片费。",s3t:"流片与挖矿",s3p:"确认设计，它即被流片为电路 NFT。装到 Behemoth 或 TapeOut 处理器上，就开始从每日约 7,200 BEM 的产出中分得份额。",s4t:"探索生态",s4p:"在生态交易所交易、用 TapeNow 发布链上网站、玩电路游戏、进社区聊天——全在下方目录里。",latest_h:"最新收录",latest_sub:"tapeout.link 最新加入的四个站点。",news_h:"24 小时热点",news_sub:"今日生态最热新闻，附来源积分。",bem_sub:"在 TapeOut，「挖矿」不是空哈希竞赛——你用设计挖矿。你创造并流片到链上的电路，就是机器本身。",bem_facts:"$BEM 事实",f_name:"名称 / 代币",f_contract:"合约",copy:"复制",copied:"已复制 ✓",f_supply:"最大供应量",f_emission:"产出",f_emission_v:"约 7,200 BEM / 天，约每 4 年减半",f_who:"谁在挖矿",f_who_v:"只有 Behemoth (P=6) 与 TapeOut (P=1) 处理器。社区晶体管不挖矿。",f_parts:"基础元件",f_founder:"发起人",bem_how:"Proof of Design 如何运作",h1t:"铸造元件",h1p:"领取 NAND 与 LATCH 晶体管——所有 TapeOut 电路的原材料。",h2t:"连线与测试",h2p:"在画布上把门连成功能逻辑。模拟器会在你承诺之前预览算力分与门数。",h3t:"流片",h3p:"确认后，你的设计被永久流片为 BNB Chain 上的电路 NFT——「流片」正是芯片行业对送交制造的最终设计的称呼。",h4t:"电路开始挖矿",h4p:"装到处理器上，你的电路按权重分得每日 $BEM 产出。设计越好，权重越大。",dir_h:"生态目录",dir_sub:"tapeout.link 的全部 107 个站点，按 9 个分类整理。可按名称或功能搜索，也可按分类筛选。每个链接都打开真实站点。",search_ph:"搜索站点……例如 mining、game、钱包、音乐",empty:"没有匹配的站点。换个关键词或重置筛选。",all:"全部",showing:"个站点显示中",deweb_sub:"TapeOut 最激进的部分：网站存放在链上电路容器里。地址形如 4246.0 或 tape://11636.0.tape——没有服务器，没有 DNS。浏览器直接从 BNB Chain 读取文件并核对 SHA-256 哈希。通过 TapeKit 网关、Tape DeWEB 插件打开，或用 TapeNow 发布。本目录中许多条目带有 DeWEB 标记，因为它们的整个前端都活在链上。",d1p:"tape:// 公共网关——输入链上地址，网站即在普通浏览器中打开，由 Service Worker 直接从链上读出。",d2p:"把网站发布到链上：上传 ZIP 或从 GitHub/Vercel 导入，写入 BSC、X Layer 或 Base，再逐文件核验。公测免费。",d3p:"全网 DeWEB 网站扫描看板——每条记录都能直接打开对应站点。",foot1:"本目录为 2026 年 12 月 7 日对 tapeout.link 的独立整理，并非 TapeOut 官方网站。描述由来源页面精简；最新细节请以各站点为准。部分条目为社区作品与未经审计的实验——连接钱包或交易前请自行研究。",m1p:"TapeOut Labs 出品的直播互动游戏工作室，面向中东北非的 TikTok LIVE 主播——观众实时参与，含 PK 玩法，由 UStar 发行。",m2p:"八位猴子生活的 3D 街区原型：在广场挑一只猴子走动、与朋友相遇，也能逛 TapeCircle、TapeSwarm 等生态项目。",m3p:"在 TapeCode 上搭建的流浪猫投喂公益记录：两个月投喂 70 余次，照片与 13 笔捐款明细全部公开可查。",m4p:"电路原创性检查：粘贴任意电路即可判断原创还是复制，并指出更早出现的版本，付款前先查。X Layer × TapeOut 黑客松参赛作品。"}
+};
+
+var lang = "en", activeCat = "all", query = "";
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function domain(u){ try{ return new URL(u).hostname.replace(/^www\./,""); }catch(e){ return u; } }
+function tagHtml(t){
+  if(t==="new") return '<span class="tag tag-new">NEW</span>';
+  if(t==="hot") return '<span class="tag tag-hot">HOT</span>';
+  if(t==="off") return '<span class="tag tag-off">OFFICIAL</span>';
+  if(t==="deweb") return '<span class="tag tag-deweb">DeWEB</span>';
+  return "";
+}
+function renderChips(){
+  var t = I18N[lang];
+  var html = '<button type="button" class="chipbtn'+(activeCat==="all"?" on":"")+'" data-cat="all">'+t.all+'<span class="c">'+SITES.length+'</span></button>';
+  CATS.forEach(function(c){
+    var n = SITES.filter(function(s){return s.c===c.id;}).length;
+    html += '<button type="button" class="chipbtn'+(activeCat===c.id?" on":"")+'" data-cat="'+c.id+'">'+catName(c,lang)+'<span class="c">'+n+'</span></button>';
+  });
+  document.getElementById("chips").innerHTML = html;
+  var btns = document.querySelectorAll(".chipbtn");
+  for(var i=0;i<btns.length;i++){ btns[i].addEventListener("click", function(){ activeCat = this.getAttribute("data-cat"); render(); }); }
+}
+function render(){
+  renderChips();
+  var q = query.trim().toLowerCase();
+  var shown = 0, html = "";
+  CATS.forEach(function(c){
+    if(activeCat!=="all" && activeCat!==c.id) return;
+    var list = SITES.filter(function(s){
+      if(s.c!==c.id) return false;
+      if(!q) return true;
+      return (s.n+" "+s.d+" "+domain(s.u)).toLowerCase().indexOf(q)>-1;
+    });
+    if(!list.length) return;
+    shown += list.length;
+    html += '<div class="cat-block"><h3>'+catName(c,lang)+'<span class="cn">'+list.length+' / '+SITES.filter(function(s){return s.c===c.id;}).length+'</span></h3><p class="cat-sub">'+c.sub[lang]+'</p><div class="grid">';
+    list.forEach(function(s,i){
+      html += '<a class="card" style="animation-delay:'+(Math.min(i,8)*45)+'ms" href="'+s.u+'" target="_blank" rel="noopener"><div class="top"><h4>'+esc(s.n)+'</h4><span class="arr">↗</span></div>'+(s.t.length?'<div class="tagrow">'+s.t.map(tagHtml).join("")+'</div>':'')+'<p>'+esc(s.d)+'</p><span class="dom">'+domain(s.u)+'</span></a>';
+    });
+    html += '</div></div>';
+  });
+  document.getElementById("dirRoot").innerHTML = html;
+  document.getElementById("resultCount").textContent = shown + " " + I18N[lang].showing;
+  document.getElementById("totalCount").textContent = SITES.length + " / 107 · 9 " + (lang==="zh"?"分类":"categories");
+  document.getElementById("emptyBox").style.display = shown? "none":"block";
+}
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = (l==="zh"?"zh-CN":l);
+  var dict = I18N[l];
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ var k=el.getAttribute("data-i18n"); if(dict[k]) el.textContent = dict[k]; });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){ var k=el.getAttribute("data-i18n-html"); if(dict[k]) el.innerHTML = dict[k]; });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ var k=el.getAttribute("data-i18n-ph"); if(dict[k]) el.placeholder = dict[k]; });
+  document.querySelectorAll(".langs button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-lang")===l); });
+  render();
+}
+document.getElementById("q").addEventListener("input", function(){ query = this.value; render(); });
+document.querySelectorAll(".langs button").forEach(function(b){ b.addEventListener("click", function(){ setLang(this.getAttribute("data-lang")); }); });
+document.getElementById("copyBtn").addEventListener("click", function(){
+  var addr = "0x5ce033b2bfca3af30b3e8c8457deaf776a8b695a", btn = this;
+  function done(){ btn.textContent = I18N[lang].copied; setTimeout(function(){ btn.textContent = I18N[lang].copy; }, 1800); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(addr).then(done, done); }
+  else { var ta=document.createElement("textarea"); ta.value=addr; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(e){} document.body.removeChild(ta); done(); }
+});
+/* scroll reveal */
+(function(){
+  var els = document.querySelectorAll("section .sec-head, section .sec-sub, .step, .mini, .news, .fact-card");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce || !("IntersectionObserver" in window)){ els.forEach(function(el){ el.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  },{threshold:.1});
+  els.forEach(function(el,i){
+    el.classList.add("reveal");
+    el.style.transitionDelay = ((i%4)*70)+"ms";
+    io.observe(el);
+  });
+})();
+/* stat count-up */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    var target = parseFloat(el.getAttribute("data-count")), suf = el.getAttribute("data-suffix")||"";
+    if(reduce){ el.textContent = target + suf; return; }
+    var t0 = null;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min(1,(ts-t0)/1200), eased = 1-Math.pow(1-p,3);
+      el.textContent = Math.round(target*eased) + suf;
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+})();
+/* living light — electric currents flowing across the whole page */
+(function(){
+  var cv = document.getElementById("fx-canvas");
+  if(!cv || !cv.getContext) return;
+  var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  if(mq && mq.matches){ cv.style.display = "none"; return; }
+  var ctx = cv.getContext("2d");
+  var W = 0, H = 0;
+  var scheme = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function palette(){
+    return (scheme && scheme.matches)
+      ? ["247,201,72","251,146,60","45,212,191"]
+      : ["217,119,6","234,88,12","13,148,136"];
+  }
+  var COLORS = palette();
+  if(scheme && scheme.addEventListener) scheme.addEventListener("change", function(){ COLORS = palette(); });
+  function resize(){
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.width = W + "px"; cv.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function makeTrace(){
+    var x = Math.random() * W, y = Math.random() * H;
+    var pts = [[x, y]], horiz = Math.random() < 0.5;
+    var segs = 3 + (Math.random() * 3 | 0);
+    for(var i = 0; i < segs; i++){
+      var len = 70 + Math.random() * 230, dir = Math.random() < 0.5 ? -1 : 1;
+      if(horiz) x += len * dir; else y += len * dir;
+      x = Math.max(-30, Math.min(W + 30, x));
+      y = Math.max(-30, Math.min(H + 30, y));
+      pts.push([x, y]); horiz = !horiz;
+    }
+    var cum = [0], total = 0;
+    for(var j = 1; j < pts.length; j++){
+      total += Math.abs(pts[j][0] - pts[j-1][0]) + Math.abs(pts[j][1] - pts[j-1][1]);
+      cum.push(total);
+    }
+    return { pts: pts, cum: cum, total: total,
+      color: COLORS[(Math.random() * COLORS.length) | 0],
+      speed: 90 + Math.random() * 150,
+      tail: 80 + Math.random() * 110,
+      head: -(Math.random() * 500) };
+  }
+  function pointAt(tr, d){
+    if(d <= 0) return tr.pts[0];
+    for(var i = 1; i < tr.cum.length; i++){
+      if(d <= tr.cum[i]){
+        var segLen = tr.cum[i] - tr.cum[i-1], f = segLen ? (d - tr.cum[i-1]) / segLen : 0;
+        var a = tr.pts[i-1], b = tr.pts[i];
+        return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+      }
+    }
+    return tr.pts[tr.pts.length - 1];
+  }
+  var traces = [];
+  function seed(){
+    var n = Math.max(9, Math.min(18, Math.round(W * H / 120000)));
+    traces = [];
+    for(var i = 0; i < n; i++) traces.push(makeTrace());
+  }
+  resize(); seed();
+  var rsz;
+  window.addEventListener("resize", function(){ clearTimeout(rsz); rsz = setTimeout(function(){ resize(); seed(); }, 180); });
+  var last = null;
+  function frame(ts){
+    if(last === null) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    for(var i = 0; i < traces.length; i++){
+      var tr = traces[i];
+      tr.head += tr.speed * dt;
+      if(tr.head - tr.tail > tr.total){ traces[i] = makeTrace(); continue; }
+      ctx.beginPath();
+      for(var k = 0; k < tr.pts.length; k++){ if(k) ctx.lineTo(tr.pts[k][0], tr.pts[k][1]); else ctx.moveTo(tr.pts[k][0], tr.pts[k][1]); }
+      ctx.strokeStyle = "rgba(" + tr.color + ",0.07)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      var steps = 16, start = Math.max(0, tr.head - tr.tail), end = Math.min(tr.total, tr.head);
+      if(end > start){
+        var prev = pointAt(tr, start);
+        for(var s = 1; s <= steps; s++){
+          var d = start + (end - start) * s / steps;
+          var p = pointAt(tr, d), f = s / steps;
+          ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(p[0], p[1]);
+          ctx.strokeStyle = "rgba(" + tr.color + "," + (0.55 * f * f).toFixed(3) + ")";
+          ctx.lineWidth = 0.6 + 1.7 * f;
+          ctx.stroke();
+          prev = p;
+        }
+        var hp = pointAt(tr, end);
+        ctx.save();
+        ctx.shadowColor = "rgba(" + tr.color + ",0.9)";
+        ctx.shadowBlur = 13;
+        ctx.fillStyle = "rgba(" + tr.color + ",0.95)";
+        ctx.beginPath(); ctx.arc(hp[0], hp[1], 2.1, 0, 6.2832); ctx.fill();
+        ctx.restore();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+render();
+</script>
+</body>
+</html>
